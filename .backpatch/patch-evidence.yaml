@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.1.10.1-backpatch-00003
+release: 3.1.10.1-backpatch-00004
 baseline: v3.1.10+backpatch.baseline
 fixes:
   - cve: CVE-2026-22739
@@ -26,12 +26,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.cloud:spring-cloud-config-server
-    note: New in this release; ported onto 3.1.10; fixed at 3.1.10.1-backpatch-00003 (backpatch-spring-cloud-config@bf0b448).
+    note: Carried from 3.1.10.1-backpatch-00003; ported onto 3.1.10; fixed at 3.1.10.1-backpatch-00003 (backpatch-spring-cloud-config@bf0b448).
+  - cve: CVE-2026-41002
+    upstream_fix_url: https://github.com/spring-cloud/spring-cloud-config/commit/cc71e5c3077732d44f0ef3afa439a0f73d6e70ce
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41002
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-cloud-config/commit/3bb68b1
+    basis: adapted
+    artifacts:
+      - org.springframework.cloud:spring-cloud-config-server
+    note: New in this release; ported onto 3.1.10; fixed at 3.1.10.1-backpatch-00004 (backpatch-spring-cloud-config@3bb68b1).
 tests:
-  commit: bf0b448ea99a43561c18e60485d799f2e2a12b9d
+  commit: 3bb68b13a191a24041467ec417728c63ce3a5a0b
   command: mvn -B -T1 -pl spring-cloud-config-server -am -Dmaven.javadoc.skip=true -Dcheckstyle.skip=false -Dtest=!RedisEnvironmentRepositoryIntegrationTests,!AwsS3IntegrationTests,!VaultIntegrationTests -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
-  report: spring-cloud-config-server-3.1.10.1-backpatch-00003-tests.zip
-  report_sha256: 96726e6138096e7dd1c40275f3ee2bfdb475cf1fff89e9f3c6e9304b068c5b80
+  report: spring-cloud-config-server-3.1.10.1-backpatch-00004-tests.zip
+  report_sha256: b12539599714514c078f3fc39c8926eda3375fa045dcbb15c41d1d5c349a77b3
   result: pass
-  note: "868 tests at the patch commit, 11 of them skipped by the suite, 0 failed, 0 errors. Left out of the run as accepted exceptions: org.springframework.cloud.config.server.environment.RedisEnvironmentRepositoryIntegrationTests (red at the baseline 3.1.10 on this aarch64 Mac: Testcontainers 1.16.2 resolves JNA 4.1.0, which has no darwin-aarch64 library, so it finds no Docker environment (UnsatisfiedLinkError, preflight-baseline-unexcluded.log); a Redis container test, not a test of any of this line's fixes; left out of the run under Peter's standing rule (2026-12-03): Docker runs here, but this Testcontainers cannot reach it, so starting a service cannot make it green); org.springframework.cloud.config.server.AwsS3IntegrationTests (red at the baseline 3.1.10 on this aarch64 Mac: Testcontainers 1.16.2 resolves JNA 4.1.0, which has no darwin-aarch64 library, so it finds no Docker environment (UnsatisfiedLinkError, preflight-baseline-unexcluded.log); a LocalStack S3 container test, not a test of any of this line's fixes; left out of the run under Peter's standing rule (2026-12-03): Docker runs here, but this Testcontainers cannot reach it, so starting a service cannot make it green); org.springframework.cloud.config.server.environment.vault.VaultIntegrationTests (red at the baseline 3.1.10 on this aarch64 Mac: Testcontainers 1.16.2 resolves JNA 4.1.0, which has no darwin-aarch64 library, so it finds no Docker environment (UnsatisfiedLinkError, preflight-baseline-unexcluded.log); a Vault container test, not a test of any of this line's fixes; left out of the run under Peter's standing rule (2026-12-03): Docker runs here, but this Testcontainers cannot reach it, so starting a service cannot make it green). Built and tested on Zulu 11.0.20 (Central's 3.1.10 jar names Build-Jdk-Spec 11)."
+  note: "870 tests at the patch commit, 11 of them skipped by the suite, 0 failed, 0 errors. Left out of the run as accepted exceptions: org.springframework.cloud.config.server.environment.RedisEnvironmentRepositoryIntegrationTests (red at the baseline 3.1.10 on this aarch64 Mac: Testcontainers 1.16.2 resolves JNA 4.1.0, which has no darwin-aarch64 library, so it finds no Docker environment (UnsatisfiedLinkError, preflight-baseline-unexcluded.log); a Redis container test, not a test of any of this line's fixes; left out of the run under Peter's standing rule (2026-12-03): Docker runs here, but this Testcontainers cannot reach it, so starting a service cannot make it green); org.springframework.cloud.config.server.AwsS3IntegrationTests (red at the baseline 3.1.10 on this aarch64 Mac: Testcontainers 1.16.2 resolves JNA 4.1.0, which has no darwin-aarch64 library, so it finds no Docker environment (UnsatisfiedLinkError, preflight-baseline-unexcluded.log); a LocalStack S3 container test, not a test of any of this line's fixes; left out of the run under Peter's standing rule (2026-12-03): Docker runs here, but this Testcontainers cannot reach it, so starting a service cannot make it green); org.springframework.cloud.config.server.environment.vault.VaultIntegrationTests (red at the baseline 3.1.10 on this aarch64 Mac: Testcontainers 1.16.2 resolves JNA 4.1.0, which has no darwin-aarch64 library, so it finds no Docker environment (UnsatisfiedLinkError, preflight-baseline-unexcluded.log); a Vault container test, not a test of any of this line's fixes; left out of the run under Peter's standing rule (2026-12-03): Docker runs here, but this Testcontainers cannot reach it, so starting a service cannot make it green). Built and tested on Zulu 11.0.20 (Central's 3.1.10 jar names Build-Jdk-Spec 11)."
