@@ -23,8 +23,12 @@ import org.eclipse.jgit.errors.UnsupportedCredentialItem;
 import org.eclipse.jgit.transport.CredentialItem;
 import org.eclipse.jgit.transport.URIish;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 
+import org.springframework.boot.logging.LogLevel;
+import org.springframework.boot.logging.LoggingSystem;
+import org.springframework.boot.test.system.OutputCaptureRule;
 import org.springframework.cloud.config.server.support.AwsCodeCommitCredentialProvider;
 import org.springframework.cloud.config.server.support.GitCredentialsProviderFactory;
 
@@ -50,6 +54,9 @@ public class AwsCodeCommitCredentialsProviderTests {
 
 	private static final String CURLY_BRACES_REPO = "https://git-codecommit.us-east-1.amazonaws.com/"
 			+ "v1/repos/{application}";
+
+	@Rule
+	public OutputCaptureRule output = new OutputCaptureRule();
 
 	private AwsCodeCommitCredentialProvider provider;
 
@@ -156,6 +163,22 @@ public class AwsCodeCommitCredentialsProviderTests {
 		assertThat(thePassword.length > 16).isTrue();
 		assertThat(thePassword[8]).isEqualTo('T');
 		assertThat(thePassword[15]).isEqualTo('Z');
+	}
+
+	@Test
+	public void traceLoggingDoesNotRevealCredentials() throws URISyntaxException {
+		LoggingSystem loggingSystem = LoggingSystem.get(getClass().getClassLoader());
+		String loggerName = AwsCodeCommitCredentialProvider.class.getName();
+		loggingSystem.setLogLevel(loggerName, LogLevel.TRACE);
+		try {
+			CredentialItem[] credentialItems = makeCredentialItems();
+			assertThat(this.provider.get(new URIish(AWS_REPO), credentialItems)).isTrue();
+			String thePassword = new String(((CredentialItem.Password) credentialItems[1]).getValue());
+			assertThat(this.output.toString()).doesNotContain(thePassword);
+		}
+		finally {
+			loggingSystem.setLogLevel(loggerName, null);
+		}
 	}
 
 	private CredentialItem[] makeCredentialItems() {
