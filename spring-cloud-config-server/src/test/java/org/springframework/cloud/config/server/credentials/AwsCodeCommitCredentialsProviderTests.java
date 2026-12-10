@@ -23,8 +23,13 @@ import org.eclipse.jgit.transport.CredentialItem;
 import org.eclipse.jgit.transport.URIish;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
 
+import org.springframework.boot.logging.LogLevel;
+import org.springframework.boot.logging.LoggingSystem;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.cloud.config.server.support.AwsCodeCommitCredentialProvider;
 import org.springframework.cloud.config.server.support.GitCredentialsProviderFactory;
 
@@ -38,6 +43,7 @@ import static org.assertj.core.api.Assertions.fail;
  * @author don laidlaw
  *
  */
+@ExtendWith(OutputCaptureExtension.class)
 public class AwsCodeCommitCredentialsProviderTests {
 
 	private static final String PASSWORD = "secret";
@@ -155,6 +161,22 @@ public class AwsCodeCommitCredentialsProviderTests {
 		assertThat(thePassword.length > 16).isTrue();
 		assertThat(thePassword[8]).isEqualTo('T');
 		assertThat(thePassword[15]).isEqualTo('Z');
+	}
+
+	@Test
+	public void traceLoggingDoesNotRevealCredentials(CapturedOutput output) throws URISyntaxException {
+		LoggingSystem loggingSystem = LoggingSystem.get(getClass().getClassLoader());
+		String loggerName = AwsCodeCommitCredentialProvider.class.getName();
+		loggingSystem.setLogLevel(loggerName, LogLevel.TRACE);
+		try {
+			CredentialItem[] credentialItems = makeCredentialItems();
+			assertThat(this.provider.get(new URIish(AWS_REPO), credentialItems)).isTrue();
+			String thePassword = new String(((CredentialItem.Password) credentialItems[1]).getValue());
+			assertThat(output.toString()).doesNotContain(thePassword);
+		}
+		finally {
+			loggingSystem.setLogLevel(loggerName, null);
+		}
 	}
 
 	private CredentialItem[] makeCredentialItems() {
