@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 4.2.4.1-backpatch-00004
+release: 4.2.4.1-backpatch-00005
 baseline: v4.2.4+backpatch.baseline
 fixes:
   - cve: CVE-2026-22739
@@ -34,12 +34,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.cloud:spring-cloud-config-server
-    note: New in this release; ported onto 4.2.4; fixed at 4.2.4.1-backpatch-00004 (backpatch-spring-cloud-config@f14b3f3).
+    note: Carried from 4.2.4.1-backpatch-00004; ported onto 4.2.4; fixed at 4.2.4.1-backpatch-00004 (backpatch-spring-cloud-config@f14b3f3).
+  - cve: CVE-2026-41004
+    upstream_fix_url: https://github.com/spring-cloud/spring-cloud-config/commit/86f3b391ba8ba3d30c99f518466bc42da2926994
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41004
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-cloud-config/compare/ef2fde3~1...a7dc703
+    basis: backport
+    artifacts:
+      - org.springframework.cloud:spring-cloud-config-server
+    note: New in this release; ported onto 4.2.4; fixed at 4.2.4.1-backpatch-00005 (backpatch-spring-cloud-config@ef2fde3..a7dc703).
 tests:
-  commit: f14b3f327a610c738047e8404b5925f0a65559ab
+  commit: a7dc70382e3a4d99158ce7b70a3a003046eae302
   command: mvn -B -T1 -pl spring-cloud-config-server -am -Dmaven.javadoc.skip=true -Dcheckstyle.skip=false -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
-  report: spring-cloud-config-server-4.2.4.1-backpatch-00004-tests.zip
-  report_sha256: b0357c9783ca7f5e981fafcca82102ddb5569ef59ece499a15518c72e0bdb195
+  report: spring-cloud-config-server-4.2.4.1-backpatch-00005-tests.zip
+  report_sha256: 78fd8c4aab822f243f3d8e3d05a3e8829e263898be9647f6c3a1be4e552fea74
   result: pass
-  note: 1080 tests at the patch commit, 16 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 (Central's 4.2.4 jar names Build-Jdk-Spec 17).
+  note: 1081 tests at the patch commit, 16 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 (Central's 4.2.4 jar names Build-Jdk-Spec 17).
