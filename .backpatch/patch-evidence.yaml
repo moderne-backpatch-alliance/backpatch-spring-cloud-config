@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.0.7.1-backpatch-00002
+release: 3.0.7.1-backpatch-00003
 baseline: v3.0.7+backpatch.baseline
 fixes:
   - cve: CVE-2026-22739
@@ -18,12 +18,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.cloud:spring-cloud-config-server
-    note: New in this release; ported onto 3.0.7; fixed at 3.0.7.1-backpatch-00002 (backpatch-spring-cloud-config@85709f7..29c0973).
+    note: Carried from 3.0.7.1-backpatch-00002; ported onto 3.0.7; fixed at 3.0.7.1-backpatch-00002 (backpatch-spring-cloud-config@85709f7..29c0973).
+  - cve: CVE-2026-41002
+    upstream_fix_url: https://github.com/spring-cloud/spring-cloud-config/commit/cc71e5c3077732d44f0ef3afa439a0f73d6e70ce
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41002
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-cloud-config/commit/5453750
+    basis: adapted
+    artifacts:
+      - org.springframework.cloud:spring-cloud-config-server
+    note: New in this release; ported onto 3.0.7; fixed at 3.0.7.1-backpatch-00003 (backpatch-spring-cloud-config@5453750).
 tests:
-  commit: 29c0973f490786acd2d2eac73a76941ca7eafcc4
+  commit: 545375074a0ce7b0aa2ecb0e12925051ae2cb7c6
   command: mvn -B -T1 -pl spring-cloud-config-server -am -Dmaven.javadoc.skip=true -Dcheckstyle.skip=false -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: spring-cloud-config-server-3.0.7.1-backpatch-00002-tests.zip
-  report_sha256: 8a0a8a81df1decdb987ea4946e96bb1653bd91eedf5ce8680f2ebc39b00faf24
+  report: spring-cloud-config-server-3.0.7.1-backpatch-00003-tests.zip
+  report_sha256: 6171e888db7bbdb6aedac89f46b8971ba93bacbd234f8f05098a73756f98bdf6
   result: pass
-  note: "674 tests at the patch commit, 5 of them skipped by the suite, 2 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.cloud.config.server.environment.RedisEnvironmentRepositoryIntegrationTests#test (red at the baseline 3.0.7 on this aarch64 Mac: embedded-redis 0.7.3's bundled x86_64 macOS redis-server 2.8.19 is killed (SIGKILL) on start, so the test's own Redis never starts; a separate Redis cannot help, the test binds port 6378 itself (evidence-00001-baseline/README.txt); not code this line's fixes touch); org.springframework.cloud.config.server.support.HttpClientSupportTest#httpsProxy (red at the baseline 3.0.7 on this aarch64 Mac: No Server ALPNProcessors, because jetty-alpn-conscrypt-server needs conscrypt-openjdk-uber 2.5.2's native, which has no osx-aarch64 build (evidence-00001-baseline/README.txt); not code this line's fixes touch). Built and tested on Zulu 8.0.382 (Central's 3.0.7 jar names Build-Jdk-Spec 1.8)."
+  note: "676 tests at the patch commit, 5 of them skipped by the suite, 2 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.cloud.config.server.environment.RedisEnvironmentRepositoryIntegrationTests#test (red at the baseline 3.0.7 on this aarch64 Mac: embedded-redis 0.7.3's bundled x86_64 macOS redis-server 2.8.19 is killed (SIGKILL) on start, so the test's own Redis never starts; a separate Redis cannot help, the test binds port 6378 itself (evidence-00001-baseline/README.txt); not code this line's fixes touch); org.springframework.cloud.config.server.support.HttpClientSupportTest#httpsProxy (red at the baseline 3.0.7 on this aarch64 Mac: No Server ALPNProcessors, because jetty-alpn-conscrypt-server needs conscrypt-openjdk-uber 2.5.2's native, which has no osx-aarch64 build (evidence-00001-baseline/README.txt); not code this line's fixes touch). Built and tested on Zulu 8.0.382 (Central's 3.0.7 jar names Build-Jdk-Spec 1.8)."
