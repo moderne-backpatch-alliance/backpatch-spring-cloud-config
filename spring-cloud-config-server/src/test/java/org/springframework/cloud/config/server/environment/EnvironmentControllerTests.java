@@ -618,9 +618,21 @@ public class EnvironmentControllerTests {
 	}
 
 	@Test
+	public void nameStartsWithSlash() {
+		assertThatThrownBy(() -> this.controller.labelled("(_)spam", "bar", null))
+			.isInstanceOf(InvalidEnvironmentRequestException.class);
+	}
+
+	@Test
 	public void labelWithPreviousDirectory() {
 		expected.expect(InvalidEnvironmentRequestException.class);
 		this.controller.labelled("foo", "bar", "..(_)..");
+	}
+
+	@Test
+	public void labelStartsWithSlash() {
+		assertThatThrownBy(() -> this.controller.labelled("foo", "bar", "(_)spam"))
+			.isInstanceOf(InvalidEnvironmentRequestException.class);
 	}
 
 	@Test
@@ -656,6 +668,8 @@ public class EnvironmentControllerTests {
 		assertThatThrownBy(() -> this.controller.labelled("application", "%2e%2e", "label"))
 			.isInstanceOf(InvalidEnvironmentRequestException.class);
 		assertThatThrownBy(() -> this.controller.labelled("application", "bar,%2e%2e,foo", "label"))
+			.isInstanceOf(InvalidEnvironmentRequestException.class);
+		assertThatThrownBy(() -> this.controller.labelled("application", "bar%2Ffoo", "label"))
 			.isInstanceOf(InvalidEnvironmentRequestException.class);
 	}
 
