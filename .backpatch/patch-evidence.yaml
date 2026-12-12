@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.2.8.RELEASE-backpatch-00001
+release: 2.2.8.RELEASE-backpatch-00002
 baseline: v2.2.8.RELEASE+backpatch.baseline
 fixes:
   - cve: CVE-2026-22739
@@ -10,12 +10,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.cloud:spring-cloud-config-server
-    note: New in this release; ported onto 2.2.8.RELEASE; fixed at 2.2.8.RELEASE-backpatch-00001 (backpatch-spring-cloud-config@4045210).
+    note: Carried from 2.2.8.RELEASE-backpatch-00001; ported onto 2.2.8.RELEASE; fixed at 2.2.8.RELEASE-backpatch-00001 (backpatch-spring-cloud-config@4045210).
+  - cve: CVE-2026-40982
+    upstream_fix_url: https://github.com/spring-cloud/spring-cloud-config/compare/80de5a5b67a07898e13fd04cf7402f9e8dfecb06~1...5a4d4aaca4a805f9056037f7281d6f7ac6342e7b
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-40982
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-cloud-config/compare/1d28a00~1...1384336
+    basis: adapted
+    artifacts:
+      - org.springframework.cloud:spring-cloud-config-server
+    note: New in this release; ported onto 2.2.8.RELEASE; fixed at 2.2.8.RELEASE-backpatch-00002 (backpatch-spring-cloud-config@1d28a00..1384336).
 tests:
-  commit: 40452102b1a05460178ea159eadda33a1725641e
+  commit: 1384336f2b40c04b4abb15006bdade5e574e0a37
   command: mvn -B -T1 -pl spring-cloud-config-server -am -Dmaven.javadoc.skip=true -Dcheckstyle.skip=false -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: spring-cloud-config-server-2.2.8.RELEASE-backpatch-00001-tests.zip
-  report_sha256: 9b91123e68c8aa13e3632845c3514f04880bbde07c27fe8a91b6fdb756888e31
+  report: spring-cloud-config-server-2.2.8.RELEASE-backpatch-00002-tests.zip
+  report_sha256: a8691c160f3c96feb8e86ede4cf9e1b72e7f05f1c182c2c0503e6c22177ce097
   result: pass
-  note: "584 tests at the patch commit, 1 of them skipped by the suite, 1 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.cloud.config.server.environment.RedisEnvironmentRepositoryIntegrationTests#test (red at the baseline 2.2.8.RELEASE on this aarch64 Mac: embedded-redis 0.7.2's bundled x86_64 macOS redis-server 2.8.19 is killed (SIGKILL) on start, so the test's own Redis never starts; a separate Redis cannot help, the test binds port 6378 itself (evidence-00001-baseline/README.txt); not code this line's fixes touch). Built and tested on Zulu 8.0.382 (Central's 2.2.8.RELEASE jar names Build-Jdk-Spec 1.8)."
+  note: "601 tests at the patch commit, 1 of them skipped by the suite, 1 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.cloud.config.server.environment.RedisEnvironmentRepositoryIntegrationTests#test (red at the baseline 2.2.8.RELEASE on this aarch64 Mac: embedded-redis 0.7.2's bundled x86_64 macOS redis-server 2.8.19 is killed (SIGKILL) on start, so the test's own Redis never starts; a separate Redis cannot help, the test binds port 6378 itself (evidence-00001-baseline/README.txt); not code this line's fixes touch). Built and tested on Zulu 8.0.382 (Central's 2.2.8.RELEASE jar names Build-Jdk-Spec 1.8)."
