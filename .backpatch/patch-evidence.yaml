@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 4.0.5.1-backpatch-00001
+baseline: v4.0.5+backpatch.baseline
+fixes:
+  - cve: CVE-2026-22739
+    upstream_fix_url: https://github.com/spring-cloud/spring-cloud-config/commit/1870f07befd5f62edcfdaea5ad82441d0fd49912
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-22739
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-cloud-config/commit/5346c70
+    basis: backport
+    artifacts:
+      - org.springframework.cloud:spring-cloud-config-server
+    note: New in this release; ported onto 4.0.5; fixed at 4.0.5.1-backpatch-00001 (backpatch-spring-cloud-config@5346c70).
+tests:
+  commit: 5346c70933fc6edf09207a3a3928588289bb5209
+  command: mvn -B -T1 -pl spring-cloud-config-server -am -Dmaven.javadoc.skip=true -Dcheckstyle.skip=false -Dapi.version=1.44 -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
+  report: spring-cloud-config-server-4.0.5.1-backpatch-00001-tests.zip
+  report_sha256: 021010c304587e1fc2c967d7e2c1038f1f322854661f0cde80321b99f98b9ad8
+  result: pass
+  note: 965 tests at the patch commit, 12 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 (Central's 4.0.5 jar names Build-Jdk-Spec 17).
