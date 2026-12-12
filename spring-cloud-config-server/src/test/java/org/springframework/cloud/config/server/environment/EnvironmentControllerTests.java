@@ -43,6 +43,7 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.entry;
 import static org.mockito.ArgumentMatchers.any;
@@ -738,6 +739,14 @@ public class EnvironmentControllerTests {
 		assertThatThrownBy(
 				() -> this.controller.labelled("application", "bar%2Ffoo", "label"))
 						.isInstanceOf(InvalidEnvironmentRequestException.class);
+	}
+
+	@Test
+	public void invalidProfileTestsDisabled() {
+		this.controller.setValidateProfiles(false);
+		assertThatCode(
+				() -> this.controller.labelled("application", "bar,..,foo", "label"))
+						.doesNotThrowAnyException();
 	}
 
 }
